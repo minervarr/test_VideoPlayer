@@ -3,14 +3,14 @@
 # installer for a phone connected by USB (needs "android-tools" for adb).
 #
 # Source is the local checkout (submodules included), so it works before and after a push:
-#   VIDEOPLAYER_SRC=/path/to/src-video-player makepkg -f
+#   VIDEOPLAYER_SRC=/path/to/src_VideoPlayer makepkg -f
 # Building the APKs needs the Android SDK/NDK (ANDROID_HOME or android/local.properties) and slangc.
 pkgname=videoplayer
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Android HDR10 (HEVC Main10, Matroska, FLAC) video player (APK + USB installer)"
 arch=('any')
-url="https://github.com/minervarr/src-video-player"
+url="https://github.com/minervarr/src_VideoPlayer"
 license=('AGPL3')
 depends=('android-tools' 'bash')
 makedepends=('jdk17-openjdk')

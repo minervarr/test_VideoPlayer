@@ -1,30 +1,30 @@
-# test-video-player: tests of the Video Player core (plain assert(), no framework).
-# The program lives in a SIBLING repository (src-video-player); the documentation in another sibling
-# (doc-video-player). Nothing is nested; override the paths with the cache variables.
+# test_VideoPlayer: tests of the Video Player core (plain assert(), no framework).
+# The program lives in a SIBLING repository (src_VideoPlayer); the documentation in another sibling
+# (doc_VideoPlayer). Nothing is nested; override the paths with the cache variables.
 #
-#   cmake -S test-video-player -B build -G Ninja && cmake --build build && ctest --test-dir build
+#   cmake -S test_VideoPlayer -B build -G Ninja && cmake --build build && ctest --test-dir build
 #
-# src-video-player needs its submodules checked out (git submodule update --init --recursive) only for the
-# desktop player (-DVP_BUILD_DESKTOP=ON, which also needs the sibling repositories src-vulkan-canvas-engine and
-# src-vulkan-font-engine, or -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...). The default build is core only:
+# src_VideoPlayer needs its submodules checked out (git submodule update --init --recursive) only for the
+# desktop player (-DVP_BUILD_DESKTOP=ON, which also needs the sibling repositories src_VkCanvasLbLaw and
+# src_VulkanFontEngine, or -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...). The default build is core only:
 # no NDK, no GPU, no phone. The Android app is NOT built or tested from here.
 cmake_minimum_required(VERSION 3.22)
 project(video_player_tests LANGUAGES C CXX)
 
-set(VP_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-video-player" CACHE PATH
-    "Path of the Video Player repository (src-video-player)")
-set(VP_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-video-player" CACHE PATH
-    "Path of the Video Player documentation repository (doc-video-player)")
+set(VP_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_VideoPlayer" CACHE PATH
+    "Path of the Video Player repository (src_VideoPlayer)")
+set(VP_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_VideoPlayer" CACHE PATH
+    "Path of the Video Player documentation repository (doc_VideoPlayer)")
 
 get_filename_component(VP_SRC_DIR "${VP_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(VP_DOC_DIR "${VP_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${VP_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${VP_SRC_DIR}/core/src/mkv.cpp")
   message(FATAL_ERROR
-    "test-video-player: the program (src-video-player) was not found at '${VP_SRC_DIR}'.\n"
-    "Clone/place src-video-player next to test-video-player, or pass -DVP_SRC_DIR=/path/to/src-video-player.")
+    "test_VideoPlayer: the program (src_VideoPlayer) was not found at '${VP_SRC_DIR}'.\n"
+    "Clone/place src_VideoPlayer next to test_VideoPlayer, or pass -DVP_SRC_DIR=/path/to/src_VideoPlayer.")
 endif()
 if(NOT EXISTS "${VP_DOC_DIR}/README.md")
-  message(STATUS "test-video-player: doc-video-player not found at '${VP_DOC_DIR}' (no test needs it).")
+  message(STATUS "test_VideoPlayer: doc_VideoPlayer not found at '${VP_DOC_DIR}' (no test needs it).")
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
