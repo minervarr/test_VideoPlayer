@@ -5,8 +5,8 @@
 #   cmake -S test_VideoPlayer -B build -G Ninja && cmake --build build && ctest --test-dir build
 #
 # src_VideoPlayer needs its submodules checked out (git submodule update --init --recursive) only for the
-# desktop player (-DVP_BUILD_DESKTOP=ON, which also needs the sibling repositories src_VkCanvasLbLaw and
-# src_VulkanFontEngine, or -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...). The default build is core only:
+# desktop player (-DVP_BUILD_DESKTOP=ON; src_VkCanvasLbLaw and its src_VulkanFontEngine are bundled submodules of
+# src_VideoPlayer, and the Wayland glue is glue/linux of this repository). The default build is core only:
 # no NDK, no GPU, no phone. The Android app is NOT built or tested from here.
 cmake_minimum_required(VERSION 3.22)
 project(video_player_tests LANGUAGES C CXX)
