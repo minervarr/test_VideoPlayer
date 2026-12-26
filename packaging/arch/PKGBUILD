@@ -1,0 +1,43 @@
+# Maintainer: nava <nava@noreply.com>
+# VideoPlayer is an Android app: the Arch package ships its APKs plus a one-command
+# installer for a phone connected by USB (needs "android-tools" for adb).
+#
+# Source is the local checkout (submodules included), so it works before and after a push:
+#   VIDEOPLAYER_SRC=/path/to/src-video-player makepkg -f
+# Building the APKs needs the Android SDK/NDK (ANDROID_HOME or android/local.properties) and slangc.
+pkgname=videoplayer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Android HDR10 (HEVC Main10, Matroska, FLAC) video player (APK + USB installer)"
+arch=('any')
+url="https://github.com/minervarr/src-video-player"
+license=('AGPL3')
+depends=('android-tools' 'bash')
+makedepends=('jdk17-openjdk')
+options=('!strip')
+
+_src="${VIDEOPLAYER_SRC:-$startdir/../..}"
+
+build() {
+  cd "$_src/android"
+  sh gradlew assembleDebug --offline --no-daemon
+}
+
+package() {
+  local apk="$_src/android/app/build/outputs/apk/debug"
+  install -Dm644 "$apk/app-arm64-v8a-debug.apk"   "$pkgdir/usr/share/videoplayer/videoplayer-arm64-v8a.apk"
+  install -Dm644 "$apk/app-armeabi-v7a-debug.apk" "$pkgdir/usr/share/videoplayer/videoplayer-armeabi-v7a.apk"
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/videoplayer-install" <<'EOS'
+#!/bin/bash
+# Installs VideoPlayer on the phone connected by USB (USB debugging on).
+set -e
+if ! adb devices | grep -qw device; then
+  echo "No phone found. Plug it in by USB, enable USB debugging and accept the prompt on the phone."
+  exit 1
+fi
+abi=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
+case "$abi" in armeabi*) f=armeabi-v7a ;; *) f=arm64-v8a ;; esac
+adb install -r "/usr/share/videoplayer/videoplayer-$f.apk"
+echo "VideoPlayer installed."
+EOS
+}
