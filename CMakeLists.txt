@@ -18,7 +18,7 @@ set(VP_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_VideoPlayer" CACHE PATH
 
 get_filename_component(VP_SRC_DIR "${VP_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(VP_DOC_DIR "${VP_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
-if(NOT EXISTS "${VP_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${VP_SRC_DIR}/core/src/mkv.cpp")
+if(NOT EXISTS "${VP_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${VP_SRC_DIR}/src/mkv.cpp")
   message(FATAL_ERROR
     "test_VideoPlayer: the program (src_VideoPlayer) was not found at '${VP_SRC_DIR}'.\n"
     "Clone/place src_VideoPlayer next to test_VideoPlayer, or pass -DVP_SRC_DIR=/path/to/src_VideoPlayer.")
@@ -48,16 +48,16 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     enable_testing()
 
     # The container, over a file the test writes itself. No player, no clock.
-    add_executable(mkv_test tests/mkv_test.cc ${SRC}/core/src/ebml.cpp ${SRC}/core/src/mkv.cpp ${SRC}/core/src/demux.cpp)
-    target_include_directories(mkv_test PRIVATE ${SRC}/core/include ${SRC}/core/src)
+    add_executable(mkv_test tests/mkv_test.cc ${SRC}/src/ebml.cpp ${SRC}/src/mkv.cpp ${SRC}/src/demux.cpp)
+    target_include_directories(mkv_test PRIVATE ${SRC}/include ${SRC}/src)
 
     # A/V sync arithmetic. Links clock.cpp ALONE — no demuxer, no file I/O.
-    add_executable(clock_test tests/clock_test.cc ${SRC}/core/src/clock.cpp ${SRC}/core/src/audio_clock.cpp)
-    target_include_directories(clock_test PRIVATE ${SRC}/core/include)
+    add_executable(clock_test tests/clock_test.cc ${SRC}/src/clock.cpp ${SRC}/src/audio_clock.cpp)
+    target_include_directories(clock_test PRIVATE ${SRC}/include)
 
     # The frame-rate estimator, over timestamps that arrive out of order.
-    add_executable(frame_period_test tests/frame_period_test.cc ${SRC}/core/src/frame_period.cpp)
-    target_include_directories(frame_period_test PRIVATE ${SRC}/core/include)
+    add_executable(frame_period_test tests/frame_period_test.cc ${SRC}/src/frame_period.cpp)
+    target_include_directories(frame_period_test PRIVATE ${SRC}/include)
 
     # mkvdump — point it at a REAL file and see what the parser makes of it.
     # A development instrument, not part of the player.

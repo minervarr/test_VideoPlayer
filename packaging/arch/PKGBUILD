@@ -3,8 +3,8 @@
 # installer for a phone connected by USB (needs "android-tools" for adb).
 #
 # Source is the local checkout (submodules included), so it works before and after a push:
-#   VIDEOPLAYER_SRC=/path/to/src_VideoPlayer makepkg -f
-# Building the APKs needs the Android SDK/NDK (ANDROID_HOME or android/local.properties) and slangc.
+#   VIDEOPLAYER_ANDROID_SRC=/path/to/src_android_VideoPlayer makepkg -f
+# Building the APKs needs the Android SDK/NDK (ANDROID_HOME or local.properties of src_android_VideoPlayer) and slangc.
 pkgname=videoplayer
 pkgver=0.1.0
 pkgrel=1
@@ -16,15 +16,15 @@ depends=('android-tools' 'bash')
 makedepends=('jdk17-openjdk')
 options=('!strip')
 
-_src="${VIDEOPLAYER_SRC:-$startdir/../..}"
+_src="${VIDEOPLAYER_ANDROID_SRC:-$startdir/../../../src_android_VideoPlayer}"
 
 build() {
-  cd "$_src/android"
+  cd "$_src"
   sh gradlew assembleDebug --offline --no-daemon
 }
 
 package() {
-  local apk="$_src/android/app/build/outputs/apk/debug"
+  local apk="$_src/app/build/outputs/apk/debug"
   install -Dm644 "$apk/app-arm64-v8a-debug.apk"   "$pkgdir/usr/share/videoplayer/videoplayer-arm64-v8a.apk"
   install -Dm644 "$apk/app-armeabi-v7a-debug.apk" "$pkgdir/usr/share/videoplayer/videoplayer-armeabi-v7a.apk"
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/videoplayer-install" <<'EOS'
