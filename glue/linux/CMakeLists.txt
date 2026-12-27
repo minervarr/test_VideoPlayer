@@ -1,12 +1,12 @@
 # glue/linux: WORKING COPY of the Linux (Wayland) glue of the Vulkan canvas engine.
 #
-# This is NOT part of the essential repository (src_VkCanvasLbLaw): per-platform window/input/surface
-# code is glue. The recipe that explains it lives in doc_VkCanvasLbLaw/recipes/RECIPE_LINUX_WAYLAND.tex;
+# This is NOT part of the essential repository (src_VulkanCanvas): per-platform window/input/surface
+# code is glue. The recipe that explains it lives in doc_VulkanCanvas/recipes/RECIPE_LINUX_WAYLAND.tex;
 # an application copies this directory into its own Linux platform repository (or points
 # VK_CANVAS_GLUE_DIR at it while developing) and adds it AFTER the engine and app_shell:
 #
-#   add_subdirectory(<src_VkCanvasLbLaw>)                      # vk_canvas_engine, vk_canvas_text, ...
-#   add_subdirectory(<src_VkCanvasLbLaw>/app_shell app_shell)  # app_shell (portable)
+#   add_subdirectory(<src_VulkanCanvas>)                      # vk_canvas_engine, vk_canvas_text, ...
+#   add_subdirectory(<src_VulkanCanvas>/app_shell app_shell)  # app_shell (portable)
 #   add_subdirectory(<glue>/linux linux)                       # vk_canvas_wayland, app_shell_wayland
 #
 # Targets: vk_canvas_wayland (window, input, surface), app_shell_wayland (the Host implementation),
@@ -100,8 +100,8 @@ target_link_libraries(vk_canvas_wayland
 
 # ── app_shell Host for Wayland (was app_shell/os/wayland_host.cc, target app_shell_wayland) ──────────────
 if(NOT VK_CANVAS_DIR)
-    set(VK_CANVAS_DIR ${CMAKE_CURRENT_LIST_DIR}/../../../src_VkCanvasLbLaw CACHE PATH
-        "src_VkCanvasLbLaw source root")
+    set(VK_CANVAS_DIR ${CMAKE_CURRENT_LIST_DIR}/../../../src_VulkanCanvas CACHE PATH
+        "src_VulkanCanvas source root")
 endif()
 if(TARGET app_shell)
     add_library(app_shell_wayland STATIC wayland_host.cc)
@@ -112,7 +112,7 @@ if(TARGET app_shell)
         ${VK_CANVAS_DIR}/app_shell/os)
 
     # Reference sample for the on-demand frame contract: a complete Wayland app (Host +
-    # FrameScheduler + Renderer) used to measure idle cost (doc_VkCanvasLbLaw PERFORMANCE.md).
+    # FrameScheduler + Renderer) used to measure idle cost (doc_VulkanCanvas PERFORMANCE.md).
     # It sits beside <build>/assets so FileAssetReader finds the shaders.
     if(TARGET vk_canvas_engine)
         add_executable(idle_sample idle_sample.cc)
